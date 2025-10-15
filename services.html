@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Valenzuela 3S Queue Wizard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .requirement-item {
+            position: relative;
+            padding-left: 1.75rem;
+        }
+        .requirement-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 0.75rem;
+            height: 0.75rem;
+            background-color: #3b82f6;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="logo.png" alt="3S Center Logo" class="h-12 w-12 object-contain" />
+                <span class="text-xl font-bold">3S Center</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200">Home</a>
+                <a href="services.html" class="font-semibold underline underline-offset-4">Services</a>
+                <a href="queue.html" class="hover:text-blue-200">My Queue</a>
+                <a href="#" class="hover:text-blue-200">About</a>
+            </div>
+            <button class="md:hidden">
+                <i data-feather="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Services Header -->
+    <div class="text-white py-16 bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 51, 102, 0.6), rgba(0, 51, 102, 0.6)), url('bg.jpg');">
+
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold mb-4">Our Services</h1>
+            <p class="text-xl">Explore the various government services available at Valenzuela 3S Centers</p>
+        </div>
+    </div>
+
+    <!-- Service Details -->
+    <div class="container mx-auto px-4 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Service List -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-blue-600 text-white p-4">
+                        <h2 class="text-xl font-bold">Service Categories</h2>
+                    </div>
+                    <div class="p-4 space-y-4">
+                        <a href="#barangay" class="block p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition duration-300 flex items-center">
+                            <i data-feather="file-text" class="w-5 h-5 mr-3 text-blue-600"></i>
+                            <span class="font-medium">Barangay Services</span>
+                        </a>
+                        <a href="#health" class="block p-3 hover:bg-gray-100 rounded-lg transition duration-300 flex items-center">
+                            <i data-feather="heart" class="w-5 h-5 mr-3 text-green-600"></i>
+                            <span class="font-medium">Health Services</span>
+                        </a>
+                        <a href="#education" class="block p-3 hover:bg-gray-100 rounded-lg transition duration-300 flex items-center">
+                            <i data-feather="book" class="w-5 h-5 mr-3 text-purple-600"></i>
+                            <span class="font-medium">Education Programs</span>
+                        </a>
+                        <a href="#facilities" class="block p-3 hover:bg-gray-100 rounded-lg transition duration-300 flex items-center">
+                            <i data-feather="home" class="w-5 h-5 mr-3 text-yellow-600"></i>
+                            <span class="font-medium">Facility Reservations</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Service Details -->
+            <div class="lg:col-span-2 space-y-12">
+                <!-- Barangay Services -->
+                <div id="barangay" class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-blue-600 text-white p-4 flex items-center">
+                        <i data-feather="file-text" class="w-6 h-6 mr-3"></i>
+                        <h2 class="text-xl font-bold">Barangay Services</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h3 class="font-bold text-lg mb-2 text-gray-800">Available Documents</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold mb-2 text-blue-700">Barangay Clearance</h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="requirement-item">Valid ID (original & photocopy)</li>
+                                        <li class="requirement-item">Proof of residence</li>
+                                        <li class="requirement-item">Purpose of clearance</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold mb-2 text-blue-700">Certificate of Residency</h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="requirement-item">Valid ID (original & photocopy)</li>
+                                        <li class="requirement-item">Proof of residence (utility bill)</li>
+                                        <li class="requirement-item">6 months minimum residency</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition duration-300 flex items-center space-x-2">
+                                <i data-feather="plus"></i>
+                                <span>Get Queue Number</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Services -->
+                <div id="health" class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-green-600 text-white p-4 flex items-center">
+                        <i data-feather="heart" class="w-6 h-6 mr-3"></i>
+                        <h2 class="text-xl font-bold">Health Services</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h3 class="font-bold text-lg mb-2 text-gray-800">Available Services</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold mb-2 text-green-700">Basic Check-up</h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="requirement-item">Health insurance if applicable</li>
+                                        <li class="requirement-item">Previous medical records</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-green-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold mb-2 text-green-700">Vaccination</h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="requirement-item">Vaccination card</li>
+                                        <li class="requirement-item">Valid ID</li>
+                                        <li class="requirement-item">Medical clearance if needed</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition duration-300 flex items-center space-x-2">
+                                <i data-feather="plus"></i>
+                                <span>Get Queue Number</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Programs -->
+                <div id="education" class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-purple-600 text-white p-4 flex items-center">
+                        <i data-feather="book" class="w-6 h-6 mr-3"></i>
+                        <h2 class="text-xl font-bold">Education Programs</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="mb-6">
+                            <h3 class="font-bold text-lg mb-2 text-gray-800">Available Programs</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold mb-2 text-purple-700">Daycare Program</h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="requirement-item">Child's birth certificate</li>
+                                        <li class="requirement-item">Parent's valid ID</li>
+                                        <li class="requirement-item">Barangay clearance</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-purple-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold mb-2 text-purple-700">ALS Registration</h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="requirement-item">Valid ID</li>
+                                        <li class="requirement-item">Form 137 (if available)</li>
+                                        <li class="requirement-item">2x2 ID picture</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button class="bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition duration-300 flex items-center space-x-2">
+                                <i data-feather="plus"></i>
+                                <span>Get Queue Number</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">3S Queue Wizard</h3>
+                    <p>Making government services more accessible and efficient for Valenzuela residents.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Home</a></li>
+                        <li><a href="services.html" class="hover:text-blue-300">Services</a></li>
+                        <li><a href="#" class="hover:text-blue-300">My Queue</a></li>
+                        <li><a href="#" class="hover:text-blue-300">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Operating Hours</h4>
+                    <ul class="space-y-2">
+                        <li>Monday-Friday: 8AM-5PM</li>
+                        <li>Saturday: 8AM-12PM</li>
+                        <li>Closed on Sundays and Holidays</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-blue-300"><i data-feather="facebook"></i></a>
+                        <a href="#" class="hover:text-blue-300"><i data-feather="twitter"></i></a>
+                        <a href="#" class="hover:text-blue-300"><i data-feather="instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Valenzuela City Government. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>

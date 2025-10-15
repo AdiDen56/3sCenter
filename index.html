@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valenzuela 3S Queue Wizard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 144, 226, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(74, 144, 226, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 144, 226, 0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="logo.png" alt="3S Center Logo" class="h-12 w-12 object-contain" />
+                <span class="text-xl font-bold">3S Center</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-blue-200">Home</a>
+                <a href="services.html" class="hover:text-blue-200">Services</a>
+                <a href="queue.html" class="hover:text-blue-200">My Queue</a>
+                <a href="#" class="hover:text-blue-200">About</a>
+            </div>
+            <button class="md:hidden">
+                <i data-feather="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="text-white py-16 bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 51, 102, 0.6), rgba(0, 51, 102, 0.6)), url('bg.jpg');">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Skip the Line, Save Your Time</h1>
+            <p class="text-xl md:text-2xl mb-8">Valenzuela 3S Center's digital queuing system for faster government services</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-full hover:bg-blue-50 transition duration-300 flex items-center justify-center space-x-2">
+                    <i data-feather="smartphone"></i>
+                    <a href="services.html" class="hover:text-blue-200">Get Queue Number</a>
+                </button>
+                <button class="bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-full hover:bg-white hover:text-blue-600 transition duration-300 flex items-center justify-center space-x-2">
+                    <i data-feather="info"></i>
+                    <span>Learn More</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="container mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Available Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Service Card 1 -->
+            <div class="service-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300 cursor-pointer">
+                <div class="bg-blue-100 p-6 flex justify-center">
+                    <i data-feather="file-text" class="w-12 h-12 text-blue-600"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Barangay Clearances</h3>
+                    <p class="text-gray-600">Request barangay clearance, certificate of residency and other barangay documents.</p>
+                </div>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="service-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300 cursor-pointer">
+                <div class="bg-green-100 p-6 flex justify-center">
+                    <i data-feather="heart" class="w-12 h-12 text-green-600"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Health Check-ups</h3>
+                    <p class="text-gray-600">Schedule medical check-ups, vaccinations and other health services.</p>
+                </div>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="service-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300 cursor-pointer">
+                <div class="bg-purple-100 p-6 flex justify-center">
+                    <i data-feather="book" class="w-12 h-12 text-purple-600"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Daycare/ALS Programs</h3>
+                    <p class="text-gray-600">Register for alternative learning system and daycare programs.</p>
+                </div>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="service-card bg-white rounded-xl shadow-md overflow-hidden transition duration-300 cursor-pointer">
+                <div class="bg-yellow-100 p-6 flex justify-center">
+                    <i data-feather="home" class="w-12 h-12 text-yellow-600"></i>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2 text-gray-800">Community Hall Reservations</h3>
+                    <p class="text-gray-600">Book community halls and facilities for events and gatherings.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="bg-gray-100 py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 pulse-animation">
+                        <span class="text-blue-600 font-bold text-xl">1</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">Select Service</h3>
+                    <p class="text-gray-600">Choose from available 3S Center services and check requirements.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-blue-600 font-bold text-xl">2</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">Get Queue Number</h3>
+                    <p class="text-gray-600">Receive your digital queue number instantly via SMS or the app.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-md text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-blue-600 font-bold text-xl">3</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-3 text-gray-800">Visit 3S Center</h3>
+                    <p class="text-gray-600">Arrive at your scheduled time and get served without waiting in line.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time Queue Section -->
+    <div class="container mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Current Queue Status</h2>
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden max-w-4xl mx-auto">
+            <div class="grid grid-cols-4 bg-blue-600 text-white font-bold">
+                <div class="p-4 text-center">Service</div>
+                <div class="p-4 text-center">Now Serving</div>
+                <div class="p-4 text-center">Next Up</div>
+                <div class="p-4 text-center">Estimated Wait</div>
+            </div>
+            <!-- Queue Row 1 -->
+            <div class="grid grid-cols-4 border-b border-gray-200 hover:bg-blue-50">
+                <div class="p-4 flex items-center justify-center">
+                    <i data-feather="file-text" class="w-5 h-5 mr-2 text-blue-600"></i>
+                    <span>Barangay Clearance</span>
+                </div>
+                <div class="p-4 text-center font-bold text-blue-600">A-103</div>
+                <div class="p-4 text-center">A-104</div>
+                <div class="p-4 text-center">15 minutes</div>
+            </div>
+            <!-- Queue Row 2 -->
+            <div class="grid grid-cols-4 border-b border-gray-200 hover:bg-blue-50">
+                <div class="p-4 flex items-center justify-center">
+                    <i data-feather="heart" class="w-5 h-5 mr-2 text-green-600"></i>
+                    <span>Health Check-up</span>
+                </div>
+                <div class="p-4 text-center font-bold text-green-600">B-056</div>
+                <div class="p-4 text-center">B-057</div>
+                <div class="p-4 text-center">25 minutes</div>
+            </div>
+            <!-- Queue Row 3 -->
+            <div class="grid grid-cols-4 hover:bg-blue-50">
+                <div class="p-4 flex items-center justify-center">
+                    <i data-feather="home" class="w-5 h-5 mr-2 text-yellow-600"></i>
+                    <span>Hall Reservation</span>
+                </div>
+                <div class="p-4 text-center font-bold text-yellow-600">C-012</div>
+                <div class="p-4 text-center">C-013</div>
+                <div class="p-4 text-center">5 minutes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-blue-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Skip the Line?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Download the Valenzuela 3S Queue Wizard app today and experience faster government services.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-full hover:bg-blue-50 transition duration-300 flex items-center justify-center space-x-2">
+                    <i data-feather="download"></i>
+                    <span>Download Now</span>
+                </button>
+                <button class="bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-full hover:bg-white hover:text-blue-600 transition duration-300 flex items-center justify-center space-x-2">
+                    <i data-feather="help-circle"></i>
+                    <span>Need Help?</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">3S Queue Wizard</h3>
+                    <p>Making government services more accessible and efficient for Valenzuela residents.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-300">Home</a></li>
+                        <li><a href="#" class="hover:text-blue-300">Services</a></li>
+                        <li><a href="#" class="hover:text-blue-300">My Queue</a></li>
+                        <li><a href="#" class="hover:text-blue-300">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2">
+                            <i data-feather="phone" class="w-4 h-4"></i>
+                            <span>(02) 8888-8888</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-feather="mail" class="w-4 h-4"></i>
+                            <span>help@3squeue.gov.ph</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-feather="map-pin" class="w-4 h-4"></i>
+                            <span>Valenzuela City Hall</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-blue-300"><i data-feather="facebook"></i></a>
+                        <a href="#" class="hover:text-blue-300"><i data-feather="twitter"></i></a>
+                        <a href="#" class="hover:text-blue-300"><i data-feather="instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Valenzuela City Government. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        
+        // Simple animation for the queue numbers
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('i');
+                icon.classList.add('animate-bounce');
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('i');
+                icon.classList.remove('animate-bounce');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Queue - Valenzuela 3S Queue Wizard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .queue-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .queue-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e5e7eb;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background-color: #3b82f6;
+            transition: width 0.5s ease;
+        }
+        .blink {
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="logo.png" alt="3S Center Logo" class="h-12 w-12 object-contain" />
+                <span class="text-xl font-bold">3S Center</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="hover:text-blue-200">Home</a>
+                <a href="services.html" class="hover:text-blue-200">Services</a>
+                <a href="queue.html" class="font-semibold underline underline-offset-4">My Queue</a>
+                <a href="#" class="hover:text-blue-200">About</a>
+            </div>
+            <button class="md:hidden">
+                <i data-feather="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Queue Header -->
+    <div class="text-white py-16 bg-cover bg-center" style="background-image: linear-gradient(rgba(0, 51, 102, 0.6), rgba(0, 51, 102, 0.6)), url('bg.jpg');">
+
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl font-bold mb-4">My Queue Status</h1>
+            <p class="text-xl">Track your current queue and get real-time updates</p>
+        </div>
+    </div>
+
+    <!-- Current Queue -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Active Queues</h2>
+            
+            <!-- Current Queue Card -->
+            <div class="queue-card bg-white rounded-xl p-6 mb-8">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i data-feather="file-text" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Barangay Clearance</h3>
+                                <p class="text-sm text-gray-500">3S Center - Main Branch</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full font-bold">A-107</div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-600">Estimated Wait Time:</span>
+                        <span class="font-semibold text-blue-600">~20 minutes</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="flex justify-between text-xs text-gray-500 mt-1">
+                        <span>You joined at 9:15 AM</span>
+                        <span>Estimated completion: 9:50 AM</span>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600 mb-1">Now Serving</p>
+                        <p class="text-lg font-bold text-blue-600">A-103 <span class="text-gray-400 ml-2 text-sm font-normal">(2 ahead of you)</span></p>
+                    </div>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition duration-300 flex items-center space-x-1">
+                        <i data-feather="refresh-cw" class="w-4 h-4"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Notification -->
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i data-feather="alert-triangle" class="w-5 h-5 text-yellow-500"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-yellow-700">
+                            <span class="font-medium">Queue Alert!</span> Please arrive at the 3S Center at least 10 minutes before your estimated service time.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Queue Actions -->
+            <div class="grid grid-cols-2 gap-4 mb-12">
+                <button class="bg-white border border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition duration-300 flex flex-col items-center justify-center">
+                    <div class="bg-blue-100 p-3 rounded-full mb-2">
+                        <i data-feather="share-2" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <span class="font-medium">Share Queue</span>
+                </button>
+                <button class="bg-white border border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition duration-300 flex flex-col items-center justify-center">
+                    <div class="bg-green-100 p-3 rounded-full mb-2">
+                        <i data-feather="message-square" class="w-5 h-5 text-green-600"></i>
+                    </div>
+                    <span class="font-medium">Request Help</span>
+                </button>
+                <button class="bg-white border border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition duration-300 flex flex-col items-center justify-center">
+                    <div class="bg-yellow-100 p-3 rounded-full mb-2">
+                        <i data-feather="bell" class="w-5 h-5 text-yellow-600"></i>
+                    </div>
+                    <span class="font-medium">Set Reminder</span>
+                </button>
+                <button class="bg-white border border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition duration-300 flex flex-col items-center justify-center">
+                    <div class="bg-red-100 p-3 rounded-full mb-2">
+                        <i data-feather="x" class="w-5 h-5 text-red-600"></i>
+                    </div>
+                    <span class="font-medium">Cancel Queue</span>
+                </button>
+            </div>
+            
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Recent Queues</h2>
+            
+            <!-- Past Queue Card 1 -->
+            <div class="queue-card bg-white rounded-xl p-6 mb-4">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i data-feather="check" class="w-5 h-5 text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Health Check-up</h3>
+                            <p class="text-sm text-gray-500">Completed on June 15, 2023</p>
+                        </div>
+                    </div>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Completed</span>
+                </div>
+            </div>
+            
+            <!-- Past Queue Card 2 -->
+            <div class="queue-card bg-white rounded-xl p-6">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-red-100 p-3 rounded-full">
+                            <i data-feather="x" class="w-5 h-5 text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Community Hall Reservation</h3>
+                            <p class="text-sm text-gray-500">Cancelled on June 10, 2023</p>
+                        </div>
+                    </div>
+                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">Cancelled</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time Notification -->
+    <div class="fixed bottom-0 left-0 right-0 bg-blue-600 text-white p-4 shadow-lg transform transition-transform duration-300 hover:-translate-y-1">
+        <div class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i data-feather="bell" class="w-5 h-5 blink"></i>
+                <span class="font-medium">Your queue number A-107 will be called soon!</span>
+            </div>
+            <button class="text-white hover:text-blue-200">
+                <i data-feather="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">3S Queue Wizard</h3>
+                    <p>Making government services more accessible and efficient for Valenzuela residents.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-blue-300">Home</a></li>
+                        <li><a href="services.html" class="hover:text-blue-300">Services</a></li>
+                        <li><a href="queue.html" class="hover:text-blue-300">My Queue</a></li>
+                        <li><a href="#" class="hover:text-blue-300">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact Support</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center space-x-2">
+                            <i data-feather="phone" class="w-4 h-4"></i>
+                            <span>Queue Assistance: (02) 8888-9999</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i data-feather="mail" class="w-4 h-4"></i>
+                            <span>queue-support@3s.gov.ph</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Download App</h4>
+                    <div class="flex space-x-4">
+                        <button class="bg-black text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-800 transition duration-300">
+                            <i data-feather="download" class="w-4 h-4"></i>
+                            <span class="text-sm">iOS</span>
+                        </button>
+                        <button class="bg-black text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-800 transition duration-300">
+                            <i data-feather="download" class="w-4 h-4"></i>
+                            <span class="text-sm">Android</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 Valenzuela City Government. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        
+        // Simulate queue progress update
+        setInterval(() => {
+            const progressFill = document.querySelector('.progress-fill');
+            const currentWidth = parseInt(progressFill.style.width) || 65;
+            const newWidth = Math.min(currentWidth + 1, 100);
+            progressFill.style.width = `${newWidth}%`;
+            
+            // Update queue status text randomly
+            if (Math.random() > 0.7) {
+                const queueStatus = document.querySelector('.text-blue-600');
+                const currentNumber = parseInt(queueStatus.textContent.split('-')[1]);
+                if (currentNumber < 107) {
+                    queueStatus.textContent = `A-${currentNumber + 1} <span class="text-gray-400 ml-2 text-sm font-normal">(${107 - (currentNumber + 1)} ahead of you)</span>`;
+                }
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
